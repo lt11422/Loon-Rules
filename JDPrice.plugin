@@ -1,0 +1,12 @@
+#!name = 京东比价
+#!desc = 京东商品详情页显示历史价格。首次使用打开慢慢买 App，我的，提示获取 ck 成功即可。基于 wf021325/qx。
+#!author = wf021325
+#!tag = 比价
+#!system = iOS,iPadOS
+
+[Script]
+http-response ^https?:\/\/in\.m\.jd\.com\/product\/graphext\/\d+\.html script-path=https://raw.githubusercontent.com/lt11422/Loon-Rules/main/JDPrice/jd_price.js, requires-body=true, timeout=10, tag=京东比价
+http-request ^https?:\/\/apapia-sqk-weblogic\.manmanbuy\.com\/baoliao\/center\/menu$ script-path=https://raw.githubusercontent.com/lt11422/Loon-Rules/main/JDPrice/jd_price.js, requires-body=true, timeout=10, tag=慢慢买获取ck
+
+[MitM]
+hostname = in.m.jd.com, apapia-sqk-weblogic.manmanbuy.com
