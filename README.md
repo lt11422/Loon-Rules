@@ -13,6 +13,9 @@
 - **淘宝完整版**：`Taobao.plugin`，首页金刚区默认保留，其他去广告照常。基于 xingjiu29/Taobao。
   一键导入：https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/lt11422/Loon-Rules/main/Taobao.plugin
 
+- **京东比价**：`JDPrice.plugin`，详情页历史价格，需先打开慢慢买获取 ck。基于 wf021325/qx。
+  一键导入：https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/lt11422/Loon-Rules/main/JDPrice.plugin
+
 ## 更新日志
 
 ### 2026-12-25
