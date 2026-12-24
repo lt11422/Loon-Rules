@@ -1,1 +1,13 @@
-IyBMb29uLVJ1bGVzCgrmiJHoh6rnlKjnmoQgTG9vbiDljrvlub/lkYrmj5Lku7bjgIIKCiMjIOaPkuS7tgoKLSAqKuaLvOWkmuWkmioq77yaYFBERFB1cmUucGx1Z2luYO+8jOWOu+W8gOWxjy/lvLnnqpfvvIznsr7nroDpppbpobUv5ZWG5ZOB6aG1L+S4quS6uuS4reW/g++8jOW6leagj+WFqOmDqOWFpeWPo+S/neeVme+8iOWPqua4heWkp+S/g+aNoueari/liqjlm74v57qi54K56KeS5qCH77yJ44CC5Z+65LqOIEhleS1zYXlpd2FubmEvU3VyZ2UtTW9kdWxlcyDkv67mlLnjgIIKICDkuIDplK7lr7zlhaXvvJpodHRwczovL3d3dy5uc2xvb24uY29tL29wZW5sb29uL2ltcG9ydD9wbHVnaW49aHR0cHM6Ly9yYXcuZ2l0aHVidXNlcmNvbnRlbnQuY29tL2x0MTE0MjIvTG9vbi1SdWxlcy9tYWluL1BERFB1cmUucGx1Z2luCgojIyDmm7TmlrDml6Xlv5cKCiMjIyAyMDI2LTEyLTI1Ci0g5paw5bu65LuT5bqT77yM5ou85aSa5aSa5o+S5Lu25bqV5qCP5YWo6YOo5L+d55WZ54mI5LiK57q/44CCCg==
+# Loon-Rules
+
+我自用的 Loon 去广告插件。
+
+## 插件
+
+- **拼多多**：`PDDPure.plugin`，去开屏/弹窗，精简首页/商品页/个人中心，底栏全部入口保留（只清大促换皮/动图/红点角标）。基于 Hey-sayiwanna/Surge-Modules 修改。
+  一键导入：https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/lt11422/Loon-Rules/main/PDDPure.plugin
+
+## 更新日志
+
+### 2026-12-25
+- 新建仓库，拼多多插件底栏全部保留版上线。
