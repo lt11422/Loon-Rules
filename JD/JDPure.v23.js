@@ -484,10 +484,8 @@ function jdpure() {
           if (bc && bc[1] !== readStore("JDPure_tejia_channel")) writeStore(bc[1], "JDPure_tejia_channel");
         }
       }
-      if (!args.keep_home_floors) {
-        const kept = mt.data.filter((tb) => tb && (keep.has(String(tb.tabName || "").trim()) || String(tb.tabType) === "0"));
-        if (kept.length && kept.length !== mt.data.length) { mt.data = kept; ch = true; }
-      }
+      const kept = mt.data.filter((tb) => tb && (keep.has(String(tb.tabName || "").trim()) || String(tb.tabType) === "0"));
+      if (kept.length && kept.length !== mt.data.length) { mt.data = kept; ch = true; }
       // v12：「特价」「新品」的链接去掉 mTabId，直接打开商品页，不再套顶部那排分栏（推荐 / 特价二手…）
       for (const tb of mt.data) {
         if (tb && /^(?:特价|新品)$/.test(String(tb.tabName || "").trim()) && typeof tb.url === "string" && /[?&]mTabId=/.test(tb.url)) {
