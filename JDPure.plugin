@@ -16,8 +16,8 @@ keep_home_floors = switch,true,tag=首页楼层保留,desc=开启后首页顶栏
 [Rule]
 # v20：拒绝一律用 REJECT-NO-DROP（Loon 官方文档已写明）：普通 REJECT 30 秒内被打 10 次会自动升级成 REJECT-DROP，京东拿不到回应只能干等超时，页面就转圈
 # 仅在已纳入 MitM 的核心 API 网关上阻断 443 私有非 TLS 长连接（不扩大到整个 jd.com，避免误伤 h5.m / item.m 等正常子域）
-# AND,((DOMAIN,api.m.jd.com),(DEST-PORT,443),(NOT,((PROTOCOL,HTTPS)))),REJECT-NO-DROP
-AND,((DOMAIN,beta-api.m.jd.com),(DEST-PORT,443),(NOT,((PROTOCOL,HTTPS)))),REJECT-NO-DROP
+AND,((DOMAIN,api.m.jd.com),(DEST-PORT,443),(NOT,((PROTOCOL,HTTPS)))),REJECT-NO-DROP
+# AND,((DOMAIN,beta-api.m.jd.com),(DEST-PORT,443),(NOT,((PROTOCOL,HTTPS)))),REJECT-NO-DROP
 
 # 阻断 QUIC 与京东全系双栈 / 京东云 HTTPDNS，防止核心网关绕过 MitM
 AND,((DOMAIN-SUFFIX,jd.com),(PROTOCOL,QUIC)),REJECT-NO-DROP
