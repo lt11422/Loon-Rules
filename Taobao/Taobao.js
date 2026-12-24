@@ -386,6 +386,7 @@
     const feedsType = String(
       (sec.args && sec.args.utLogMapEdge && sec.args.utLogMapEdge.feedsType) || ""
     ).toUpperCase();
+    if (feedsType === "MARKET_ACTIVITY") return true;
 
     if (bc.includes("ad_") || bc.includes("_ad") || bc.includes("brand_banner") || bc.includes("marketing_card") || bc.includes("rank") || bc.includes("billboard")) return true;
     if (CFG.hide_home_icon_bar && (bc.includes("icon_and_miniapp") || bc.includes("kingkong") || bc.includes("icon_slider"))) {
