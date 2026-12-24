@@ -382,6 +382,7 @@
     // template=recommend_m_r_item_common_ip_image_2024, feedsType=MARKET_ACTIVITY,
     // x_object_type=xinxiliu_ip. They come with x_ad=0, so the old isGuessItem
     // check (which looks for x_ad=1) missed them.
+    if (tplName.includes("item_common_ip_image") || tplName.includes("marketing_ip_card")) return true;
     const feedsType = String(
       (sec.args && sec.args.utLogMapEdge && sec.args.utLogMapEdge.feedsType) || ""
     ).toUpperCase();
