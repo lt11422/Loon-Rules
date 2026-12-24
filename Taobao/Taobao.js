@@ -387,11 +387,13 @@
       (sec.args && sec.args.utLogMapEdge && sec.args.utLogMapEdge.feedsType) || ""
     ).toUpperCase();
 
-    if (bc.includes("ad_") || bc.includes("_ad") || bc.includes("brand_banner") || bc.includes("rank") || bc.includes("billboard")) return true;
+    if (bc.includes("ad_") || bc.includes("_ad") || bc.includes("brand_banner") || bc.includes("marketing_card") || bc.includes("rank") || bc.includes("billboard")) return true;
     if (CFG.hide_home_icon_bar && (bc.includes("icon_and_miniapp") || bc.includes("kingkong") || bc.includes("icon_slider"))) {
       return true;
     }
-    if (bc.includes("coupon") ||
+    if (bc.includes("recommend_gongge") || bc.includes("gongge_uone") || bc.includes("gongge") ||
+        bc.includes("zhuhuichang") || bc.includes("recommend_zhengshi") ||
+        bc.includes("huichang") || bc.includes("coupon") ||
         bc.includes("bottomfloat") || bc.includes("poplayer") || bc.includes("floatbar")) {
       return true;
     }
@@ -406,7 +408,8 @@
     }
 
     if (s.includes("已售") || s.includes("人付款") || s.includes("人收货")) return false;
-    if (s.includes("频道专享红包") ||
+    if ((s.includes("淘宝直播") && (s.includes("淘宝秒杀") || s.includes("百亿补贴") || s.includes("直播有好价"))) ||
+        s.includes("频道专享红包") ||
         (s.includes("消费券") && (s.includes("去使用") || s.includes("立即使用") || s.includes("仅剩") || s.includes("待使用") || s.includes("叠加"))) ||
         (s.includes("立即使用") && (s.includes("¥") || s.includes("￥"))) ||
         s.includes("外卖红包")) {
