@@ -33,8 +33,8 @@ DOMAIN,longlink.yangkeduo.com,REJECT-NO-DROP
 DOMAIN,quic.pinduoduo.com,REJECT-NO-DROP
 DOMAIN,api-ipv6.pinduoduo.com,REJECT-NO-DROP
 DOMAIN,api-ipv6.yangkeduo.com,REJECT-NO-DROP
-DOMAIN,xg.pinduoduo.com,REJECT-NO-DROP
-DOMAIN,xg.yangkeduo.com,REJECT-NO-DROP
+DOMAIN,xg.pinduoduo.com,REJECT
+DOMAIN,xg.yangkeduo.com,REJECT
 
 # 拼多多私有 HTTPDNS 与裸 IP 加密调度通道（http://IP/d5、/ngrtt/，按 Loon 规范用双引号包裹 URL-REGEX）
 IP-CIDR,114.110.96.0/23,REJECT-NO-DROP,no-resolve
