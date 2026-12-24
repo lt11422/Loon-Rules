@@ -392,9 +392,7 @@
     if (CFG.hide_home_icon_bar && (bc.includes("icon_and_miniapp") || bc.includes("kingkong") || bc.includes("icon_slider"))) {
       return true;
     }
-    if (bc.includes("recommend_gongge") || bc.includes("gongge_uone") || bc.includes("gongge") ||
-        bc.includes("zhuhuichang") || bc.includes("recommend_zhengshi") ||
-        bc.includes("huichang") || bc.includes("coupon") ||
+    if (bc.includes("coupon") ||
         bc.includes("bottomfloat") || bc.includes("poplayer") || bc.includes("floatbar")) {
       return true;
     }
