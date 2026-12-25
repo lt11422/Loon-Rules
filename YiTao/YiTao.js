@@ -7,7 +7,7 @@
       if(d.page&&d.page.pageTheme) delete d.page.pageTheme.aiNavEntry;
       const scrub=o=>{if(!o||typeof o!=='object')return;for(const k in o){if(k==='aiNavEntry')delete o[k];else scrub(o[k]);}};scrub(obj);
       const data=d.data;
-      if(Array.isArray(d.cardList)) d.cardList=[];
+      const scrubCard=o=>{if(!o||typeof o!=='object')return;for(const k in o){if(k==='cardList'&&Array.isArray(o[k]))o[k]=[];else scrubCard(o[k]);}};scrubCard(obj);
       if(data){
         const clean=list=>Array.isArray(list)?list.filter(it=>{
           const f=it.fields||{};
