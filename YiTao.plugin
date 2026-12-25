@@ -1,0 +1,12 @@
+#!name = 一淘去广告
+#!desc = 删除首页推广块、红包块、CPC 广告商品和底栏 AI 入口。基于 2026-12-26 抓包。
+#!author = lt11422
+#!homepage = https://github.com/lt11422/Loon-Rules
+#!system = iOS,iPadOS
+#!tag = 去广告
+
+[Script]
+http-response ^https?:\/\/acs\.m\.taobao\.com\/gw\/mtop\.etao\.home\.metax\.query\/ script-path=https://raw.githubusercontent.com/lt11422/Loon-Rules/main/YiTao/YiTao.js, requires-body=true, timeout=10, tag=一淘首页净化
+
+[MitM]
+hostname = acs.m.taobao.com
