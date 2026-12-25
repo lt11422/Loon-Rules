@@ -16,8 +16,12 @@
 - **京东比价**：`JDPrice.plugin`，详情页历史价格，需先打开慢慢买获取 ck。基于 wf021325/qx。
   一键导入：https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/lt11422/Loon-Rules/main/JDPrice.plugin
 
+- **什么值得买**：`SMZDM.plugin`，去信息流广告/首页红包/好价促销/我的页推广/开屏悬浮/AI头像，兴趣金刚区保留前5个。由 QX-Rules 版转换。
+  一键导入：https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/lt11422/Loon-Rules/main/SMZDM.plugin
+
 ## 更新日志
 
 ### 2026-12-25
 - 新建仓库，拼多多插件底栏全部保留版上线。
 - 京东插件上线，首页保留版。
+- 什么值得买插件上线，由圈 X 版转换。
