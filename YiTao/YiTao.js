@@ -10,7 +10,6 @@
       if(data){
         const clean=list=>Array.isArray(list)?list.filter(it=>{
           const f=it.fields||{};
-          if(f.walletBalance!==undefined) return false;
           if(f.promotionEntryList||f.redPacket||f.myRedPacketDO||f.cartSameItem) return false;
           const t=(f.utData&&f.utData.etaoCardType)||'';
           if(t.indexOf('cpc')>-1) return false;
@@ -18,6 +17,7 @@
           if(Array.isArray(f.data)&&f.data[0]&&f.data[0].img&&f.data[0].url) return false; // 我的页横幅
           if(Array.isArray(f.data)&&f.data[0]&&/返利/.test(f.data[0].title||'')) return false; // 安心攻略
           if(f.data&&Array.isArray(f.data.items)&&f.data.items[0]&&f.data.items[0].enkey==='etao_order') return false; // 图标行
+          if(f.walletBalance!==undefined){f.walletBalance='';delete f.mindImg;}
           return true;
         }):list;
         data.bodyList=clean(data.bodyList);
