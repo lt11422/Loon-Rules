@@ -1,0 +1,49 @@
+#!name = 什么值得买去广告
+#!desc = 去信息流广告位、首页焦点图/红包、好价促销块、我的页推广、开屏/悬浮窗、AI头像入口；兴趣金刚区保留前5个，搜索热榜保留。由 QX-Rules 的 SMZDM.qx.conf 转换，抓包依据 2026-12-13（App v11.2.5）。
+#!author = lt11422
+#!tag = 去广告
+#!system = iOS,iPadOS
+
+[Rule]
+# 广告 SDK 整域拒绝
+DOMAIN-SUFFIX,roiplusad.com,REJECT
+DOMAIN-SUFFIX,pangolin-sdk-toutiao.com,REJECT
+DOMAIN-SUFFIX,pangolin-sdk-toutiao1.com,REJECT
+DOMAIN-SUFFIX,pangolin-sdk-toutiao-b.com,REJECT
+DOMAIN-KEYWORD,pangolin-sdk,REJECT
+DOMAIN-SUFFIX,pglstatp-toutiao.com,REJECT
+DOMAIN-SUFFIX,adhuanxiao.com,REJECT
+DOMAIN-SUFFIX,gdt.qq.com,REJECT
+DOMAIN-SUFFIX,sdk.e.qq.com,REJECT
+DOMAIN-SUFFIX,uyunad.com,REJECT
+# 埋点 / 统计
+DOMAIN-SUFFIX,umeng.com,REJECT
+DOMAIN-SUFFIX,umengcloud.com,REJECT
+DOMAIN-SUFFIX,analytics-api.smzdm.com,REJECT
+DOMAIN-SUFFIX,analytics-api-01.smzdm.com,REJECT
+DOMAIN-SUFFIX,shence-import.smzdm.com,REJECT
+DOMAIN-SUFFIX,toblog.ctobsnssdk.com,REJECT
+DOMAIN-SUFFIX,h-adashx.ut.taobao.com,REJECT
+DOMAIN-SUFFIX,adashxgc.ut.taobao.com,REJECT
+DOMAIN-SUFFIX,otheve.beacon.qq.com,REJECT
+DOMAIN-SUFFIX,mum.alibabachengdun.com,REJECT
+DOMAIN-SUFFIX,loggw-ex.alipay.com,REJECT
+DOMAIN-SUFFIX,dualstack-logs.amap.com,REJECT
+DOMAIN-SUFFIX,yumao.puata.info,REJECT
+
+[Rewrite]
+# 自建 SSP 竞价接口直接回空 JSON
+^https?:\/\/s5\.zdmimg\.com\/api\/v1\/ssp\/auction reject-dict
+
+[Script]
+http-response ^https?:\/\/homepage-api\.smzdm\.com\/v3\/home script-path=https://raw.githubusercontent.com/lt11422/Loon-Rules/main/SMZDM/smzdm-feed-ad-clean.js, requires-body=true, timeout=10, tag=什么值得买首页
+http-response ^https?:\/\/haojia-api\.smzdm\.com\/home\/list script-path=https://raw.githubusercontent.com/lt11422/Loon-Rules/main/SMZDM/smzdm-feed-ad-clean.js, requires-body=true, timeout=10, tag=什么值得买好价
+http-response ^https?:\/\/s-api\.smzdm\.com\/sou\/list_v10 script-path=https://raw.githubusercontent.com/lt11422/Loon-Rules/main/SMZDM/smzdm-feed-ad-clean.js, requires-body=true, timeout=10, tag=什么值得买搜索
+http-response ^https?:\/\/s-api\.smzdm\.com\/sou\/filter\/tags\/hot_tags script-path=https://raw.githubusercontent.com/lt11422/Loon-Rules/main/SMZDM/smzdm-feed-ad-clean.js, requires-body=true, timeout=10, tag=什么值得买搜索红包卡
+http-response ^https?:\/\/user-api\.smzdm\.com\/ script-path=https://raw.githubusercontent.com/lt11422/Loon-Rules/main/SMZDM/smzdm-feed-ad-clean.js, requires-body=true, timeout=10, tag=什么值得买我的页
+http-response ^https?:\/\/interest-api\.smzdm\.com\/interest\/home_interest_icon_list script-path=https://raw.githubusercontent.com/lt11422/Loon-Rules/main/SMZDM/smzdm-feed-ad-clean.js, requires-body=true, timeout=10, tag=什么值得买兴趣金刚区
+http-response ^https?:\/\/app-api\.smzdm\.com\/util\/(loading|update)(\?|$) script-path=https://raw.githubusercontent.com/lt11422/Loon-Rules/main/SMZDM/smzdm-feed-ad-clean.js, requires-body=true, timeout=10, tag=什么值得买开屏悬浮AI
+http-response ^https?:\/\/article-api\.smzdm\.com\/publish\/get_bubble script-path=https://raw.githubusercontent.com/lt11422/Loon-Rules/main/SMZDM/smzdm-feed-ad-clean.js, requires-body=true, timeout=10, tag=什么值得买发布气泡
+
+[MitM]
+hostname = homepage-api.smzdm.com, haojia-api.smzdm.com, s-api.smzdm.com, s5.zdmimg.com, user-api.smzdm.com, interest-api.smzdm.com, app-api.smzdm.com, article-api.smzdm.com
