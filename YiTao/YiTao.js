@@ -10,6 +10,7 @@
       if(data){
         const clean=list=>Array.isArray(list)?list.filter(it=>{
           const f=it.fields||{};
+          if(f.walletBalance!==undefined) return false;
           if(f.promotionEntryList||f.redPacket||f.myRedPacketDO||f.cartSameItem) return false;
           const t=(f.utData&&f.utData.etaoCardType)||'';
           if(t.indexOf('cpc')>-1) return false;
