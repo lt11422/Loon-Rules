@@ -7,6 +7,7 @@
       if(d.page&&d.page.pageTheme) delete d.page.pageTheme.aiNavEntry;
       const scrub=o=>{if(!o||typeof o!=='object')return;for(const k in o){if(k==='aiNavEntry')delete o[k];else scrub(o[k]);}};scrub(obj);
       const data=d.data;
+      if(Array.isArray(d.cardList)) d.cardList=[];
       if(data){
         const clean=list=>Array.isArray(list)?list.filter(it=>{
           const f=it.fields||{};
@@ -21,7 +22,7 @@
           return true;
         }):list;
         data.bodyList=clean(data.bodyList);
-        data.headerList=clean(data.headerList);
+        data.headerList=data.headerList; // 保留顶部搜索区
         data.footerList=clean(data.footerList);
       }
     }
