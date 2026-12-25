@@ -1,19 +1,21 @@
-// 一淘去广告：删首页推广块/红包/横幅/CPC 广告商品/底栏 AI 入口
+// 一淘去广告：删推广/红包/CPC/活动横幅/攻略/功能图标行/底栏AI
 (function(){
   try{
     const obj=JSON.parse($response.body);
     const d=obj&&obj.data;
     if(d){
-      // 底栏 AI 入口
       if(d.page&&d.page.pageTheme) delete d.page.pageTheme.aiNavEntry;
       const data=d.data;
       if(data){
         const clean=list=>Array.isArray(list)?list.filter(it=>{
           const f=it.fields||{};
-          if(f.promotionEntryList) return false;      // 推广块
-          if(f.redPacket) return false;               // 红包块
+          if(f.promotionEntryList||f.redPacket) return false;
           const t=(f.utData&&f.utData.etaoCardType)||'';
-          if(t.indexOf('cpc')>-1) return false;       // CPC 广告商品
+          if(t.indexOf('cpc')>-1) return false;
+          if(f.assets) return false; // 活动横幅
+          if(Array.isArray(f.data)&&f.data[0]&&f.data[0].img&&f.data[0].url) return false; // 我的页横幅
+          if(Array.isArray(f.data)&&f.data[0]&&/返利/.test(f.data[0].title||'')) return false; // 安心攻略
+          if(f.data&&Array.isArray(f.data.items)&&f.data.items[0]&&f.data.items[0].enkey==='etao_order') return false; // 图标行
           return true;
         }):list;
         data.bodyList=clean(data.bodyList);
