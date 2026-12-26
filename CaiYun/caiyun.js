@@ -76,6 +76,32 @@ function filterList(list) {
   return kept;
 }
 
+// A. 会员相关（手动搬入的内容，原样保留，不改动）
+// ============================================================================
+try {
+    if (url.includes("/v2/user")) {
+        let obj = JSON.parse($response.body);
+        Object.assign(obj.result, {is_vip: true, svip_expired_at: 3742732800, vip_type: "s"});
+        huihui.body = JSON.stringify(obj)
+    } else if (/v1\/(satellite|nafp\/origin_images)/.test(url)) {
+        huihui.headers = {...headers, 'device-token': token};
+        if (compareVersions(headers['app-version'], '7.19.0') > 0) {
+            huihui.headers['authorization'] = `Bearer ${token}`;
+        }
+    } else if (url.includes('/user_detail')) {
+        const obj = JSON.parse($response.body);
+        Object.assign(obj.vip_info.svip, {is_auto_renewal: true, expires_time: '3742732800'});
+        huihui.body = JSON.stringify(obj)
+    } else if (url.includes('starplucker.cyapi.cn/v3/')) {
+        if (!url.includes('starplucker.cyapi.cn/v3/favorite_places')) {
+            headers['authorization'] = `Bearer ${token}`;
+            huihui.headers = headers;
+        }
+    }
+} catch (e) {
+    // A 段出错不阻断 B 段
+}
+
 // 活动位缓存时长上限
 function capInterval(container) {
   if (!OPT.capActivityInterval) return false;
