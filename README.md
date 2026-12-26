@@ -19,12 +19,18 @@
 - **什么值得买**：`SMZDM.plugin`，去信息流广告/首页红包/好价促销/我的页推广/开屏悬浮/AI头像，兴趣金刚区保留前5个。由 QX-Rules 版转换。
   一键导入：https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/lt11422/Loon-Rules/main/SMZDM.plugin
 
+- **彩云天气**：`CaiYun.plugin`，去会员引导卡/首页运营大图/AI语音/底栏「小助手」/「会员年终钜惠」横幅、图片页与地图页 AD 卡位、会员过期弹窗、消息中心广告、发现页轮播与官方活动与信息流、工具箱宫格、搜索推荐词。由 QX-Rules 版转换（不含会员段）。
+  一键导入：https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/lt11422/Loon-Rules/main/CaiYun.plugin
+
 ## 更新日志
+
+### 2026-12-27
+- 彩云天气插件上线，由圈 X 版转换，去广告全部搬过来；会员段未含（见脚本末尾注释）。
 
 ### 2026-12-26
 - 淘宝插件新增隐藏顶栏「超级立减」「省钱周」开关，默认开启。
 
 ### 2026-12-25
-- 新建仓库，拼多多插件底栏全部保留版上线。
+- 新建仓库，拼多多插件底栏全部入口保留版上线。
 - 京东插件上线，首页保留版。
 - 什么值得买插件上线，由圈 X 版转换。
