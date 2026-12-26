@@ -32,10 +32,10 @@ http-response ^https?:\/\/starplucker\.cyapi\.cn\/v3\/campaigns script-path=http
 http-response ^https?:\/\/starplucker\.cyapi\.cn\/v3\/operation\/feeds script-path=https://raw.githubusercontent.com/lt11422/Loon-Rules/main/CaiYun/caiyun.js, requires-body=true, timeout=10, tag=彩云信息流
 
 # ⑦ 会员相关（默认关）：脚本里没有会员段，取消注释前先自己把 A 段贴进 CaiYun/caiyun.js
-# http-response ^https?:\/\/biz\.cyapi\.cn\/v2\/user script-path=https://raw.githubusercontent.com/lt11422/Loon-Rules/main/CaiYun/caiyun.js, requires-body=true, timeout=10, tag=彩云会员
-# http-response ^https?:\/\/biz\.cyapi\.cn\/api\/v1\/user_detail script-path=https://raw.githubusercontent.com/lt11422/Loon-Rules/main/CaiYun/caiyun.js, requires-body=true, timeout=10, tag=彩云会员详情
-# http-request ^https?:\/\/wrapper\.cyapi\.cn\/v1\/(satellite|nafp\/origin_images) script-path=https://raw.githubusercontent.com/lt11422/Loon-Rules/main/CaiYun/caiyun.js, requires-body=false, timeout=10, tag=彩云卫星云图
+http-response ^https?:\/\/biz\.cyapi\.cn\/v2\/user script-path=https://raw.githubusercontent.com/lt11422/Loon-Rules/main/CaiYun/caiyun.js, requires-body=true, timeout=10, tag=彩云会员
+http-response ^https?:\/\/biz\.cyapi\.cn\/api\/v1\/user_detail script-path=https://raw.githubusercontent.com/lt11422/Loon-Rules/main/CaiYun/caiyun.js, requires-body=true, timeout=10, tag=彩云会员详情
+http-request ^https?:\/\/wrapper\.cyapi\.cn\/v1\/(satellite|nafp\/origin_images) script-path=https://raw.githubusercontent.com/lt11422/Loon-Rules/main/CaiYun/caiyun.js, requires-body=false, timeout=10, tag=彩云卫星云图
 
 [MitM]
 # biz.cyapi.cn 只在你自己补了会员段时才需要（那个域带证书校验，加进去偶尔会打架）
-hostname = wrapper.cyapi.cn, starplucker.cyapi.cn, ad.cyapi.cn, api.caiyunapp.com
+hostname = wrapper.cyapi.cn, starplucker.cyapi.cn, ad.cyapi.cn, api.caiyunapp.com, biz.cyapi.cn
