@@ -1,0 +1,15 @@
+#!name = 12306去广告
+#!desc = 去开屏广告（ad.12306.cn getAdList 本地秒回，墨鱼脚本）。首次启用建议清缓存或重装 12306 清除已缓存开屏素材。
+#!author = ddgksf2013（转换 lt11422）
+#!homepage = https://github.com/lt11422/Loon-Rules
+#!system = iOS,iPadOS
+#!tag = 去广告
+
+[Rule]
+DOMAIN,ad.12306.cn,DIRECT
+
+[Script]
+http-request ^https?:\/\/ad\.12306\.cn\/ad\/ser\/getAdList script-path=https://github.com/ddgksf2013/Scripts/raw/master/12306.js, requires-body=true, timeout=10, tag=12306开屏广告
+
+[MitM]
+hostname = ad.12306.cn
