@@ -1,0 +1,23 @@
+#!name = 中国联通 · 净化与签到
+#!desc = 中国联通 App 去广告净化 + 每日多账号自动签到，App 内「我的 → 我的订单旁 → 净化设置」可改开关。由 Tag36 Surge 模块转换。
+#!author = Tag36（转换 lt11422）
+#!homepage = https://github.com/lt11422/Loon-Rules
+#!system = iOS,iPadOS
+#!tag = 去广告
+
+[Rule]
+DOMAIN,smartad.10010.com,REJECT
+DOMAIN,playback.newbuy.chinaunicom.cn,REJECT
+
+[Rewrite]
+^https://img\.client\.10010\.com/homepopup/index\.html reject
+
+[Script]
+http-response ^https://(img\.client\.10010\.com/(homejingxuan12|myinfo12)/index\.html(\?|$)|m\.client\.10010\.com/(mobileService/customer/(accountListData|getclientconfig)\.htm(\?|$)|mobileService/activity/homePopUpActivityNew\.htm(\?|$)|clientIndex/api/v1/index/(queryIndexCfig|queryIndexExclusiveOffers|queryOMO|queryIndexWaterfall)/|clientIndex/homefusion/fuInter(\?|$)|clientIndex/v1/api/(navHome|query517Active|serviceReminder)(\?|$)|mobileserviceNine/api/v1/(index/queryCfig|homeService/getServiceHomeMarketingBits)(\?|$)|mobileserviceimportant/customer/querySmartServicekhd\.htm(\?|$)|getDataFromService\?.*methodType=topAdGet|search_service/search/searchScrollWord(\?|$)|clientMyPage/v1/api/(getMyUnicomDate|newUserInfo|precisionKeyAndActivity|myPoints|aggregateFloorConfig|getDeviceInfo|myColorfulRingtone|myRecommend|copywritingAdvertisement|myWallet)(\?|$))|activity\.10010\.com/activityRecharge2026/pop/queryPopInfo(\?|$)) script-path=https://raw.githubusercontent.com/lt11422/Loon-Rules/main/Unicom/unicom-ad-clean.js, requires-body=true, timeout=30, argument="WithSign=true&EnableSign=true&SignCapture=true&HideNearbyTab=true&HideHomeTabs=true&HideHomeFeed=true&HideReminder=false&HideMyDevice=true&HideMyPoints=true&HideMyWallet=true&HideMyGrid=true", tag=联通净化
+http-request http-request ^https://(loginxx\.10010\.com/mobileService/onLine\.htm|act\.10010\.com/SigninApp/convert/getTelephone|activity\.10010\.com/sixPalaceGridTurntableLottery/signin/(getIntegral|getContinuous))(\?|$) script-path=https://raw.githubusercontent.com/lt11422/Loon-Rules/main/Unicom/unicom_sign.js, requires-body=true, timeout=15, argument="EnableSign=true&SignCapture=true", tag=联通签到凭证抓取
+cron "15 8 * * *" script-path=https://raw.githubusercontent.com/lt11422/Loon-Rules/main/Unicom/unicom_sign.js, timeout=120, argument="EnableSign=true&SignCapture=true", tag=联通每日签到
+
+http-request ^https://img\.client\.10010\.com/unicompure/(tab_sign_unsel|tab_sign_sel|tab_kefu_unsel|tab_kefu_sel)\.png(\?|$) script-path=https://raw.githubusercontent.com/lt11422/Loon-Rules/main/Unicom/unicom-icons.js, timeout=10, tag=联通底栏图标
+
+[MitM]
+hostname = m.client.10010.com, img.client.10010.com, activity.10010.com, act.10010.com, loginxx.10010.com
