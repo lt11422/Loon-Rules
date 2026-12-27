@@ -1,6 +1,5 @@
 #!name = 12306去广告
-#!desc = 去开屏广告（ad.12306.cn getAdList 本地秒回，墨鱼脚本）。首次启用建议清缓存或重装 12306 清除已缓存开屏素材。
-#!author = ddgksf2013（转换 lt11422）
+#!desc = 去开屏广告（ad.12306.cn getAdList 本地秒回）。首次启用建议清缓存或重装 12306 清除已缓存开屏素材。
 #!homepage = https://github.com/lt11422/Loon-Rules
 #!system = iOS,iPadOS
 #!tag = 去广告
