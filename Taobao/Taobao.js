@@ -81,6 +81,7 @@
     "tab_hide_chongwu",
     "tab_hide_chaojilijian",
     "tab_hide_shengqianzhou",
+    "tab_hide_yiyuanli",
   ];
 
   function parseArgs() {
@@ -228,6 +229,7 @@
     if (CFG.tab_hide_chongwu && (tid.includes("chongwu") || tid.includes("pet") || txt === "宠物")) return true;
     if (CFG.tab_hide_chaojilijian && (tid === "1000000100073960527" || txt === "超级立减")) return true;
     if (CFG.tab_hide_shengqianzhou && (tid === "1000000100101101527" || txt === "省钱周")) return true;
+    if (CFG.tab_hide_yiyuanli && txt === "1元礼") return true;
     return false;
   }
 
