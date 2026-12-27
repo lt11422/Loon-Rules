@@ -12,7 +12,7 @@ DOMAIN,ad.12306.cn,DIRECT
 ^https://exservice\.12306\.cn/excater/bonree/ reject
 
 [Script]
-http-request ^https?:\/\/ad\.12306\.cn\/ad\/ser\/getAdList script-path=https://github.com/ddgksf2013/Scripts/raw/master/12306.js, requires-body=true, timeout=10, tag=12306开屏广告
+http-request ^https?:\/\/ad\.12306\.cn\/ad\/ser\/getAdList script-path=https://raw.githubusercontent.com/lt11422/Loon-Rules/main/12306/12306.js, requires-body=true, timeout=10, tag=12306开屏广告
 
 [MitM]
 hostname = ad.12306.cn, mobile.12306.cn, exservice.12306.cn
