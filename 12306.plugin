@@ -11,11 +11,9 @@ DOMAIN,ad.12306.cn,DIRECT
 [Rewrite]
 ^https://mobile\.12306\.cn/otsmobile/app/mas/loggw/logUpload\.do reject
 ^https://exservice\.12306\.cn/excater/bonree/ reject
-^https://eximages\.12306\.cn/hotelimages/ reject
-^https://eximages\.12306\.cn/e-images/ reject
 
 [Script]
 http-request ^https?:\/\/ad\.12306\.cn\/ad\/ser\/getAdList script-path=https://github.com/ddgksf2013/Scripts/raw/master/12306.js, requires-body=true, timeout=10, tag=12306开屏广告
 
 [MitM]
-hostname = ad.12306.cn, mobile.12306.cn, exservice.12306.cn, eximages.12306.cn
+hostname = ad.12306.cn, mobile.12306.cn, exservice.12306.cn
