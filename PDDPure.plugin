@@ -117,7 +117,7 @@ http-request ^https?:\/\/(?:api\.(?:pinduoduo|yangkeduo)\.com|(?:mobile\.yangked
 http-request ^https?:\/\/(?:m\.pinduoduo\.net|mobile\.yangkeduo\.com)\/pddpure\/ script-path=https://raw.githubusercontent.com/lt11422/Loon-Rules/main/PDD/PDDPure.v15.js, requires-body=false, timeout=10, tag=拼多多去广告设置
 
 # 二、接管拼多多标准版与长辈版首页、底栏/顶栏、个人中心、商品详情与订单页净化
-http-response ^https?:\/\/(?:(?:api\.(?:pinduoduo|yangkeduo)\.com|(?:mobile\.yangkeduo\.com|m\.pinduoduo\.net)\/proxy\/api)\/(?:api\/(?:alexa\/(?:homepage\/hub(?:\/[a-z0-9_]+)?|cells\/hub\/v\d+)|philo\/personal\/hub(?:\/[a-z0-9_]+)?|oak\/integration\/render|aristotle\/order_list_v\d+|express\/post\/waybill\/red_packet\/goods_list|caterham\/v\d+\/query\/order_express_group(?:_elder)?|brand-hermes-special-api\/widget\/getall)|order\/[^?]*|search))(?:\?|$) script-path=https://raw.githubusercontent.com/lt11422/Loon-Rules/main/PDD/PDDPure.v15.js, requires-body=true, timeout=10, tag=拼多多核心页面净化
+http-response ^https?:\/\/(?:(?:api\.(?:pinduoduo|yangkeduo)\.com|(?:mobile\.yangkeduo\.com|m\.pinduoduo\.net)\/proxy\/api)\/(?:api\/(?:alexa\/(?:homepage\/hub(?:\/[a-z0-9_]+)?|cells\/hub\/v\d+)|philo\/personal\/hub(?:\/[a-z0-9_]+)?|oak\/integration\/render|aristotle\/order_list_v\d+|express\/post\/waybill\/red_packet\/goods_list|caterham\/v\d+\/query\/order_express_group(?:_elder)?)|order\/[^?]*|search))(?:\?|$) script-path=https://raw.githubusercontent.com/lt11422/Loon-Rules/main/PDD/PDDPure.v15.js, requires-body=true, timeout=10, tag=拼多多核心页面净化
 
 [Mitm]
 hostname = api.pinduoduo.com, api.yangkeduo.com, mobile.yangkeduo.com, m.pinduoduo.net
