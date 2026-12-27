@@ -22,7 +22,21 @@
 - **彩云天气**：`CaiYun.plugin`，去会员引导卡/首页运营大图/AI语音/底栏「小助手」/「会员年终钜惠」横幅、图片页与地图页 AD 卡位、会员过期弹窗、消息中心广告、发现页轮播与官方活动与信息流、工具箱宫格、搜索推荐词。由 QX-Rules 版转换（不含会员段）。
   一键导入：https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/lt11422/Loon-Rules/main/CaiYun.plugin
 
+- **一淘**：`YiTao.plugin`，删首页推广块/红包块/底栏 AI 入口/我的页推广，搜索栏保留。基于抓包自写。
+  一键导入：https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/lt11422/Loon-Rules/main/YiTao.plugin
+
+- **中国联通**：`Unicom.plugin`，去广告净化 + 每日多账号自动签到，App 内「我的 → 我的订单旁 → 净化设置」改开关。由 Surge 模块转换。
+  一键导入：https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/lt11422/Loon-Rules/main/Unicom.plugin
+
+- **12306**：`12306.plugin`，去开屏广告 + 埋点上报拦截。首页推广模块在加密接口里，删不掉。
+  一键导入：https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/lt11422/Loon-Rules/main/12306.plugin
+
 ## 更新日志
+
+### 2026-12-28
+- 中国联通插件上线，净化 + 自动签到，由 Surge 模块转换。
+- 12306 插件上线，去开屏广告 + 埋点拦截，开屏脚本自写。
+- 拼多多百亿补贴活动卡放行（widget 接口不再清空）。
 
 ### 2026-12-27
 - 彩云天气插件上线，由圈 X 版转换，去广告全部搬过来；会员段未含（见脚本末尾注释）。
