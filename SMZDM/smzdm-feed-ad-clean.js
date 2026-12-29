@@ -200,7 +200,7 @@ try {
   // 首页兴趣金刚区：只留前 keepInterestIcons 个，把那一行填满（0 = 全删）
   if (OPT.removeInterestIcons && data && Array.isArray(data.rows) && /home_interest_icon_list/.test(url)) {
     const keep = Math.max(0, parseInt(OPT.keepInterestIcons, 10) || 0);
-    if (keep === 0) { count.icons = data.rows.length; data.rows = []; }
+    if (keep === 0) { count.icons = data.rows.length; delete data.rows; }
     else if (data.rows.length > keep) { count.icons = data.rows.length - keep; data.rows = data.rows.slice(0, keep); }
   }
 
