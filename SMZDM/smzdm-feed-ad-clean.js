@@ -30,7 +30,7 @@ const OPT = {
   removeHaojiaPromo: true,  // ⑤ 好价页：神价四宫格 / 券 banner / 红包条 / 三标签文案
   removeProfilePromo: true, // ⑥ 我的页：社区新人福利 / banner / 精选活动
   removeInterestIcons: true, // ⑦ 首页兴趣金刚区（饮品控/装机DIY/影视…，含 20 条兴趣频道）
-  keepInterestIcons: 5,     //    保留前 N 个（按服务端顺序）；0 = 全删。5 个正好把那一行填满，不再是空荡荡一排
+  keepInterestIcons: 0,     //    保留前 N 个（按服务端顺序）；0 = 全删（2026-12-29 用户要求频道行全删）
   removeHaojiaTools: true,  // ⑧ 好价页金刚区 7 个工具入口（比价找券/天天领券/多人团/排行榜/优惠日历/百亿补贴/外卖红包）
   removeLaunchAd: true,     // ⑨ 开屏 / 启动闪屏（/util/loading 的 data 清空）
   removeFloatWidget: true,  // ⑩ 悬浮窗 / 桌面挂件 / 广告黑名单（/util/update）
@@ -62,7 +62,7 @@ function isCouponBlock(o) {
 function isDropComponent(c) {
   if (!c || typeof c !== 'object') return false;
   const t = String(c.zz_type || '');
-  if (OPT.removeBanner && t === 'banner') { count.banner++; return true; }
+  if (OPT.removeBanner && (t === 'banner' || t === 'yixing_banner')) { count.banner++; return true; }
   if (OPT.removeHongbao && t === 'hongbao') { count.hongbao++; return true; }
   return false;
 }
@@ -95,6 +95,11 @@ try {
   const data = obj && obj.data;
 
   if (OPT.log) console.log('[smzdm] url=' + url);
+
+  // 首页大促换皮：theme.top_tab 的 navi_pic/icon_pic 是年终活动横幅背景，整块清空恢复默认
+  if (OPT.removeBanner && data && data.theme && typeof data.theme === 'object' && Object.keys(data.theme).length) {
+    data.theme = {}; count.banner++;
+  }
 
   // 好价页 banner_v2：删神价四宫格 / 券 banner / 红包条，去掉三标签文案（保留金刚区入口）
   const d2 = obj && obj.data;
