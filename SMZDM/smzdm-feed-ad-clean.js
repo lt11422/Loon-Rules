@@ -12,7 +12,7 @@
  *   app-api     /util/update        浮窗 / 挂件 / 广告黑名单，以及「AI 小值 / 问AI」入口开关（aizhi_switch_home / _home_float / _uhome）
  *
  * 识别依据（全部来自真实响应）：
- *   信息流广告位 → 元素 adx_template 非空（空壳，promotion_type="33"、cell_type="10001"）
+ *   信息流广告位 → 元素 adx_template 非空（空壳，promotion_type="33"、cell_type="10001"）；首页推荐流广告卡 → model_type="ads"（cell_type="23008"、tag="广告"，2026-12-31 抓包）
  *   焦点图运营位 → component 的 zz_type === "banner"
  *   首页红包     → component 的 zz_type === "hongbao"
  *   好价促销块   → banner_v2 的 cell_type ∈ {35007 神价四宫格, 23003 券 banner, 23021 红包条}
@@ -51,6 +51,9 @@ function isAdItem(o) {
   if (!o || typeof o !== 'object' || Array.isArray(o)) return false;
   if (o.adx_template && String(o.adx_template).length > 0) return true;
   if (String(o.promotion_type) === '33') return true;
+  // 2026-12-31 首页推荐流新广告卡：model_type="ads"、cell_type="23008"、tag="广告"（一文一图模式 promotion_type="20"）
+  if (String(o.model_type) === 'ads') return true;
+  if (String(o.cell_type) === '23008' && String(o.tag) === '广告') return true;
   return false;
 }
 
