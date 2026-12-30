@@ -103,6 +103,12 @@ try {
 
   if (OPT.log) console.log('[smzdm] url=' + url);
 
+  // 好价详情页活动横幅（签到礼包等）：/detail_modul/other_modul 的 data.banner.activity_banner
+  if (OPT.removeBanner && data && data.banner && typeof data.banner === 'object') {
+    if (data.banner.activity_banner) { data.banner.activity_banner = {}; count.banner++; }
+    if (Array.isArray(data.banner.banner) && data.banner.banner.length) { data.banner.banner = []; count.banner++; }
+  }
+
   // 首页大促换皮：theme.top_tab 的 navi_pic/icon_pic 是年终活动横幅背景，整块清空恢复默认
   if (OPT.removeBanner && data && data.theme && typeof data.theme === 'object' && Object.keys(data.theme).length) {
     data.theme = {}; count.banner++;
