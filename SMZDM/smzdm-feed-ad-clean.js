@@ -39,6 +39,7 @@ const OPT = {
   removeSearchHongbao: true, // ⑬ 搜索页搜索框下方「天天领红包 / 天猫红包」卡片（/sou/filter/tags/hot_tags 的 hongbao）
   removeSearchRank: false,  // ⑭ 搜索页「搜索热榜 / 品牌热榜 / 好价热榜」（hot_tab）。默认关：那是热搜内容，不算广告
   removeAizhi: true,        // ⑮ 顶部左侧的「AI 小值 / 问AI」头像入口（/util/update 的 aizhi_switch_home、aizhi_switch_home_float、aizhi_switch_uhome）
+  removeArticles: true,     // ⑯ 首页推荐流原创文章/笔记（cell_type=22001、频道=原创），只留好价商品卡（2026-12-31 用户要求全删）
   log: false                 // 排查时可改 true：QX「日志」里能看到 [smzdm] url=... 与各删了几条
 };
 
@@ -54,6 +55,7 @@ function isAdItem(o) {
   // 2026-12-31 首页推荐流新广告卡：model_type="ads"、cell_type="23008"、tag="广告"（一文一图模式 promotion_type="20"）
   if (String(o.model_type) === 'ads') return true;
   if (String(o.cell_type) === '23008' && String(o.tag) === '广告') return true;
+  if (OPT.removeArticles && String(o.cell_type) === '22001' && String(o.article_channel_name) === '原创') return true;
   return false;
 }
 
