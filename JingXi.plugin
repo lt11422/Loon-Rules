@@ -1,0 +1,17 @@
+#!name = 京喜去广告
+#!desc = 拦京喜/京粉联盟广告与引流位、京东埋点上报；抓包依据 2026-12-31。
+#!author = lt11422
+#!tag = 去广告
+#!system = iOS,iPadOS
+
+[Rule]
+DOMAIN-SUFFIX,uranus.jd.com,REJECT
+DOMAIN-SUFFIX,cactus.jd.com,REJECT
+DOMAIN-SUFFIX,saturn.jd.com,REJECT
+DOMAIN-SUFFIX,wlmonitor.m.jd.com,REJECT
+
+[Rewrite]
+^https?:\/\/api\.m\.jd\.com\/.*functionId=(ads_theup_survey_query|yinliu_service_display) reject-dict
+
+[MitM]
+hostname = api.m.jd.com

@@ -19,9 +19,6 @@
 - **什么值得买**：`SMZDM.plugin`，去信息流广告/首页红包/好价促销/我的页推广/开屏悬浮/AI头像，兴趣金刚区保留前5个。由 QX-Rules 版转换。
   一键导入：https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/lt11422/Loon-Rules/main/SMZDM.plugin
 
-- **京喜/吉象优选**：`JingXi-JiXiang.plugin`，拦悬浮广告/广告列表/开屏广告接口与京东埋点。
-  一键导入：https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/lt11422/Loon-Rules/main/JingXi-JiXiang.plugin
-
 - **彩云天气**：`CaiYun.plugin`，去会员引导卡/首页运营大图/AI语音/底栏「小助手」/「会员年终钜惠」横幅、图片页与地图页 AD 卡位、会员过期弹窗、消息中心广告、发现页轮播与官方活动与信息流、工具箱宫格、搜索推荐词。由 QX-Rules 版转换（不含会员段）。
   一键导入：https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/lt11422/Loon-Rules/main/CaiYun.plugin
 
@@ -37,7 +34,7 @@
 ## 更新日志
 
 ### 2026-12-31
-- 什么值得买：删首页推荐流新广告卡（model_type=ads / cell_type=23008，一文一图模式），此前只删 adx_template 空壳广告位导致漏删；同日首页推荐流原创文章/笔记全删（cell_type=22001），只留好价商品卡；搜索结果文章/值友说/视频同删（cell_type 38010/38011/38012）；好价详情页活动横幅（签到礼包，other_modul 的 activity_banner）同删。新增京喜/吉象优选去广告插件（悬浮广告/广告列表/开屏广告接口+京东埋点）。
+- 什么值得买：删首页推荐流新广告卡（model_type=ads / cell_type=23008，一文一图模式），此前只删 adx_template 空壳广告位导致漏删；同日首页推荐流原创文章/笔记全删（cell_type=22001），只留好价商品卡；搜索结果文章/值友说/视频同删（cell_type 38010/38011/38012）；好价详情页活动横幅（签到礼包，other_modul 的 activity_banner）同删。
 
 ### 2026-12-29
 - 什么值得买：删首页年终活动横幅（yixing_banner + theme 换皮），兴趣频道行全删。
