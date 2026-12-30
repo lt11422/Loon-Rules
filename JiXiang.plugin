@@ -1,12 +1,11 @@
 #!name = 吉象优选去广告
-#!desc = 拦悬浮广告/广告列表/开屏广告接口 + 首页轮播推广配置（加密接口整拦，2026-12-31 实测）；不动商品/订单。
+#!desc = 拦悬浮广告/广告列表/开屏广告接口；抓包依据 2026-12-31。首页轮播推广与商品流同在加密配置接口，整拦会误删商品流（已实测），不动。
 #!author = lt11422
 #!tag = 去广告
 #!system = iOS,iPadOS
 
 [Rule]
 URL-REGEX,^https?:\/\/[^\/]*dhcc\.wang\/api\/(floatadvert|goods\/getAdList|native\/native_cadad),REJECT
-URL-REGEX,^https?:\/\/[^\/]*dhcc\.wang\/api\/index\/(sector|appcfg|customAppcfg),REJECT
 
 [MitM]
 hostname = *.dhcc.wang
