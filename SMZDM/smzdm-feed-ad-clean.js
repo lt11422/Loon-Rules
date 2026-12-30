@@ -56,8 +56,8 @@ function isAdItem(o) {
   if (String(o.model_type) === 'ads') return true;
   if (String(o.cell_type) === '23008' && String(o.tag) === '广告') return true;
   if (OPT.removeArticles && String(o.cell_type) === '22001' && String(o.article_channel_name) === '原创') return true;
-  // 搜索结果文章/笔记/视频：cell_type 38010（文章/值友说）、38011（视频），2026-12-31 抓包
-  if (OPT.removeArticles && (String(o.cell_type) === '38010' || String(o.cell_type) === '38011')) return true;
+  // 搜索结果文章/笔记/视频：cell_type 38010（文章/值友说）、38011（视频）、38012（转载/选购指南），2026-12-31 抓包
+  if (OPT.removeArticles && (String(o.cell_type) === '38010' || String(o.cell_type) === '38011' || String(o.cell_type) === '38012')) return true;
   return false;
 }
 
