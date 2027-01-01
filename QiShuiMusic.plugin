@@ -15,7 +15,7 @@ DOMAIN,mon.zijieapi.com,REJECT
 ^https?:\/\/tnc[^\/]*\.zijieapi\.com\/get_domains reject-200
 
 [Script]
-http-response ^https?:\/\/beta-luna\.douyin\.com\/luna\/(card|me(\?|$)|search-block|activities|feed\/song-tab) script-path=https://raw.githubusercontent.com/lt11422/Loon-Rules/main/QiShuiMusic/qishui.js, requires-body=true, timeout=10, tag=汽水音乐推广清理
+http-response ^https?:\/\/beta-luna\.douyin\.com\/luna\/(card|me(\?|$)|search-block|activities|feed\/song-tab|ads\/dsp\/retrieve) script-path=https://raw.githubusercontent.com/lt11422/Loon-Rules/main/QiShuiMusic/qishui.js, requires-body=true, timeout=10, tag=汽水音乐推广清理
 
 [MitM]
 hostname = beta-luna.douyin.com, api.qishui.com
