@@ -31,7 +31,13 @@
 - **12306**：`12306.plugin`，去开屏广告 + 埋点上报拦截。首页推广模块在加密接口里，删不掉。
   一键导入：https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/lt11422/Loon-Rules/main/12306.plugin
 
+- **酷安**：`Coolapk.plugin`，去开屏、首页信息流赞助卡/值得买/红包卡、详情/评论推广、发现页酷品入口。首次启用建议清缓存或重装酷安。
+  一键导入：https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/lt11422/Loon-Rules/main/Coolapk.plugin
+
 ## 更新日志
+
+### 2027-01-01
+- 新增酷安去广告插件（Coolapk.plugin + Coolapk/coolapk.js）：去开屏、首页赞助卡/值得买/红包卡、详情/评论推广、发现页酷品入口；首次启用建议清缓存或重装酷安。
 
 ### 2026-12-31
 - 什么值得买：删首页推荐流新广告卡（model_type=ads / cell_type=23008，一文一图模式），此前只删 adx_template 空壳广告位导致漏删；同日首页推荐流原创文章/笔记全删（cell_type=22001），只留好价商品卡；搜索结果文章/值友说/视频同删（cell_type 38010/38011/38012）；好价详情页活动横幅（签到礼包，other_modul 的 activity_banner）同删。

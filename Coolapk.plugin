@@ -1,0 +1,13 @@
+#!name = 酷安去广告
+#!desc = 去开屏、首页信息流赞助卡/值得买/红包卡、详情/评论推广、发现页酷品入口。首次启用建议清缓存或重装酷安。
+#!author = lt11422
+#!tag = 去广告
+#!system = iOS,iPadOS
+
+[Script]
+http-response ^https?:\/\/api\.coolapk\.com\/v6\/feed\/(detail|replyList)\? script-path=https://raw.githubusercontent.com/lt11422/Loon-Rules/main/Coolapk/coolapk.js, requires-body=true, timeout=10, tag=酷安详情评论
+http-response ^https?:\/\/api\.coolapk\.com\/v6\/main\/(dataList|indexV8|init) script-path=https://raw.githubusercontent.com/lt11422/Loon-Rules/main/Coolapk/coolapk.js, requires-body=true, timeout=10, tag=酷安首页开屏
+http-response ^https?:\/\/api\.coolapk\.com\/v6\/page\/dataList\? script-path=https://raw.githubusercontent.com/lt11422/Loon-Rules/main/Coolapk/coolapk.js, requires-body=true, timeout=10, tag=酷安页面列表
+
+[MitM]
+hostname = api.coolapk.com
