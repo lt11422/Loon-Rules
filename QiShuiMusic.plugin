@@ -5,6 +5,10 @@
 #!system = iOS,iPadOS
 
 [Rule]
+DOMAIN-SUFFIX,pangolin-sdk-toutiao.com,DIRECT
+DOMAIN-SUFFIX,pangolin-sdk-toutiao-b.com,DIRECT
+DOMAIN-SUFFIX,pangolin-sdk-toutiao1.com,DIRECT
+DOMAIN,ad.zijieapi.com,DIRECT
 DOMAIN,log.qishui.com,REJECT
 
 [Rewrite]

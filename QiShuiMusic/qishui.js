@@ -5,11 +5,11 @@ if (!body) { $done({}); }
 else {
   try {
     let obj = JSON.parse(body);
-    if (url.includes('/luna/ads/dsp/retrieve')) {
-      let req = {};
-      try { req = JSON.parse($request.body || '{}'); } catch (e) {}
-      const slots = (req.adslots || []).map(a => String(a.slot_id));
-      if (slots.length && slots.every(id => id === '200')) obj.ad_launch_list = [];
+    if (url.includes('/luna/ads/dsp/retrieve') && Array.isArray(obj.ad_launch_list)) {
+      obj.ad_launch_list = obj.ad_launch_list.filter(a => {
+        const c = (a && a.creative_info) || {};
+        return !(c.creative_type === 1 && Array.isArray(c.image_list) && c.image_list.length);
+      });
     }
     else if (url.includes('/luna/card')) delete obj.preview_guide;
     else if (url.includes('/luna/me')) delete obj.reward_ad_banner;
