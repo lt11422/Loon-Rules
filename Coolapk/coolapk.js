@@ -20,7 +20,7 @@ else {
       if (list) obj.data = list.filter(i => i && i.entityTemplate !== 'sponsorCard' && i.title !== '精选配件');
     } else if (url.includes('/main/indexV8')) {
       const dropIds = [8639, 29349, 33006, 32557];
-      if (list) obj.data = list.filter(i => i && i.entityTemplate !== 'sponsorCard' && !dropIds.includes(i.entityId)
+      if (list) obj.data = list.filter(i => i && i.entityTemplate !== 'sponsorCard' && i.entityTemplate !== 'iconLinkGridCard' && !dropIds.includes(i.entityId)
         && !(i.title || '').includes('值得买') && !(i.title || '').includes('红包'));
     } else if (url.includes('/main/init')) {
       // 944 热门搜索 / 945 开屏广告 / 6390 首页 Tab
