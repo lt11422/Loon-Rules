@@ -34,9 +34,13 @@
 - **酷安**：`Coolapk.plugin`，去开屏、首页信息流赞助卡/值得买/红包卡、详情/评论推广、发现页酷品入口。首次启用建议清缓存或重装酷安。
   一键导入：https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/lt11422/Loon-Rules/main/Coolapk.plugin
 
+- **汽水音乐**：`QiShuiMusic.plugin`，拦广告下发/会员推广弹窗，清理我的页横幅/会员引导/活动与信息流广告位。首次启用建议卸载重装。
+  一键导入：https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/lt11422/Loon-Rules/main/QiShuiMusic.plugin
+
 ## 更新日志
 
 ### 2027-01-01
+- 新增汽水音乐去广告插件（QiShuiMusic.plugin + QiShuiMusic/qishui.js，抓包依据）；首次启用建议卸载重装。
 - 淘宝：新增隐藏顶栏「新年焕新」开关（默认开启）。
 - 新增酷安去广告插件（Coolapk.plugin + Coolapk/coolapk.js）：去开屏、首页赞助卡/值得买/红包卡、详情/评论推广、发现页酷品入口；首次启用建议清缓存或重装酷安。
 

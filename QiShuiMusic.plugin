@@ -1,0 +1,21 @@
+#!name = 汽水音乐去广告
+#!desc = 拦广告下发/会员推广弹窗，清理我的页推广与信息流广告位。首次启用建议卸载重装汽水音乐。
+#!author = lt11422
+#!tag = 去广告
+#!system = iOS,iPadOS
+
+[Rule]
+DOMAIN,log.qishui.com,REJECT
+DOMAIN,mon.zijieapi.com,REJECT
+
+[Rewrite]
+^https?:\/\/[^\/]+\/luna\/(media_ads|ads(\/|$)) reject-200
+^https?:\/\/beta-luna\.douyin\.com\/luna\/commerce\/v2\/(upsell|commerce_info|report_action) reject-200
+^https?:\/\/[^\/]+\/location\/info reject-200
+^https?:\/\/tnc[^\/]*\.zijieapi\.com\/get_domains reject-200
+
+[Script]
+http-response ^https?:\/\/beta-luna\.douyin\.com\/luna\/(card|me(\?|$)|search-block|activities|feed\/song-tab) script-path=https://raw.githubusercontent.com/lt11422/Loon-Rules/main/QiShuiMusic/qishui.js, requires-body=true, timeout=10, tag=汽水音乐推广清理
+
+[MitM]
+hostname = beta-luna.douyin.com, api.qishui.com
