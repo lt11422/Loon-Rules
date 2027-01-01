@@ -34,10 +34,13 @@
 - **酷安**：`Coolapk.plugin`，去开屏、首页信息流赞助卡/值得买/红包卡、详情/评论推广、发现页酷品入口。首次启用建议清缓存或重装酷安。
   一键导入：https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/lt11422/Loon-Rules/main/Coolapk.plugin
 
-- **汽水音乐**：`QiShuiMusic.plugin`，拦广告下发/会员推广弹窗，清理我的页横幅/会员引导/活动与信息流广告位。首次启用建议卸载重装。
+- **汽水音乐**：`QiShuiMusic.plugin`，去开屏（广告配置摘开屏位 + DSP 素材清空）与信息流视频广告，拦会员推广弹窗（upsell），清理我的页横幅/播放页会员引导/活动位/热搜榜；保留「看视频领时长」激励视频链路与免费听时长/音质数据。首次启用建议卸载重装。
   一键导入：https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/lt11422/Loon-Rules/main/QiShuiMusic.plugin
 
 ## 更新日志
+
+### 2027-01-02
+- 汽水音乐去广告 v2.0：与圈 X 版同步（QiShuiMusic/qishui.js 共用同一份）—— 修视频开屏漏放（creative_type=2）、补 ads/retrieve 兜底、新增 ads/config 摘开屏位（激励视频保留）、commerce_info 改为只清会员文案不整包拦（保住免费听时长/音质/金币）、feed 广告 slot 过滤扩到全部 feed 接口、media_ads 与 upsell 改 reject-dict。
 
 ### 2027-01-01
 - 新增汽水音乐去广告插件（QiShuiMusic.plugin + QiShuiMusic/qishui.js，抓包依据）；首次启用建议卸载重装。
