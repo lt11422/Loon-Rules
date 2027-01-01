@@ -9,8 +9,8 @@ DOMAIN,log.qishui.com,REJECT
 DOMAIN,mon.zijieapi.com,REJECT
 
 [Rewrite]
-^https?:\/\/[^\/]+\/luna\/(media_ads|ads\/config) reject-200
-^https?:\/\/beta-luna\.douyin\.com\/luna\/commerce\/v2\/(upsell|commerce_info|report_action) reject-200
+^https?:\/\/[^\/]+\/luna\/media_ads reject-200
+^https?:\/\/beta-luna\.douyin\.com\/luna\/commerce\/v2\/(upsell|commerce_info) reject-200
 ^https?:\/\/[^\/]+\/location\/info reject-200
 ^https?:\/\/tnc[^\/]*\.zijieapi\.com\/get_domains reject-200
 
