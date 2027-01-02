@@ -34,14 +34,3 @@ http-response ^https?:\/\/beta-luna\.douyin\.com\/luna\/(feed\/|card|me(\?|$)|se
 
 [MitM]
 hostname = beta-luna.douyin.com, api.qishui.com
-
-# ============================================================
-# 说明
-# 1) 对应 QX 版 QiShuiMusic.qx.conf 的 ①~⑦ 条，脚本共用同一份 QiShuiMusic/qishui.js（脚本顶部 OPT 可再细分开关）
-# 2) 不要拦：api.qishui.com/luna/ads/config 的 ad_type=2（激励视频）/ reward_config / feed_ads_config、
-#    /luna/treasure/*（看广告领时长任务页、金币兑换会员）、/luna/media-player、
-#    pgdt.ugdtimg.com / adsmind.ugdtimg.com（广点通激励视频 slot 73009 同域）、ad.zijieapi.com、
-#    lf-reward-video.bytedcdn.com、lf-cdn-tos.bytescm.com/obj/static/ad/play-comp/
-# 3) 「看视频领时长」：看 1 个激励视频 = 30 分钟免费听，看满 2 个 = 今日畅听，服务端校验（sign + X-Gorgon 安全头），
-#    去广告只拦开屏/信息流，激励视频走原链路
-# 4) 生效方式：更新插件后重开 Loon 配置，再杀进程冷启动
