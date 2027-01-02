@@ -1,43 +1,107 @@
 # Loon-Rules
 
-我自用的 Loon 去广告插件。
+自用的 Loon 去广告插件与脚本。全部 `.plugin` 放在仓库根目录，脚本放各自的 App 文件夹。
 
-## 插件
+---
 
-- **拼多多**：`PDDPure.plugin`，去开屏/弹窗，精简首页/商品页/个人中心，底栏全部入口保留（只清大促换皮/动图/红点角标）。基于 Hey-sayiwanna/Surge-Modules 修改。
-  一键导入：https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/lt11422/Loon-Rules/main/PDDPure.plugin
+## 一、总表
 
-- **京东**：`JDPure.plugin`，去开屏/弹窗，首页顶栏/金刚区/楼层全部保留，购物车/消息/逛页精简。基于 Hey-sayiwanna/Surge-Modules 修改。
-  一键导入：https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/lt11422/Loon-Rules/main/JDPure.plugin
+| App | 插件文件（根目录） | 脚本 | 备注 |
+|---|---|---|---|
+| 拼多多 | `PDDPure.plugin` | `PDD/PDDPure.v15.js` | 底栏入口保留，只清大促换皮/动图/红点角标 |
+| 京东（本仓版） | `JDPure.plugin` | `JD/JDPure.v23.js` | 首页顶栏/金刚区/楼层全部保留 |
+| 京东（QX 同源版） | `JDPure-qx.plugin` | QX-Rules 仓 `JD/JDPure.homekeep.js` | 与圈 X 版同一套净化逻辑 |
+| 淘宝 | `Taobao.plugin` | `Taobao/Taobao.js` + `TaobaoBadge.js` | 首页金刚区默认保留 |
+| 京东比价 | `JDPrice.plugin` | `JDPrice/jd_price.js` | 需先在慢慢买 App 获取 ck |
+| 什么值得买 | `SMZDM.plugin` | `SMZDM/smzdm-feed-ad-clean.js` | 兴趣金刚区保留前 5 个 |
+| 彩云天气 | `CaiYun.plugin` | `CaiYun/caiyun.js` | 由圈 X 版转换，不含会员段 |
+| 一淘 | `YiTao.plugin` | `YiTao/YiTao.js` | 抓包自写 |
+| 中国联通 | `Unicom.plugin` | `Unicom/unicom-ad-clean.js` / `unicom-icons.js` / `unicom_sign.js` | 净化 + 每日自动签到 |
+| 12306 | `12306.plugin` | `12306/12306.js` | 开屏 + 埋点拦截 |
+| 酷安 | `Coolapk.plugin` | `Coolapk/coolapk.js` | 自写版 |
+| 汽水音乐 | `QiShuiMusic.plugin` | `QiShuiMusic/qishui.js` | 与圈 X 版共用同一份脚本 |
+| 京喜 | `JingXi.plugin` | 无（纯规则） | 京喜/京粉联盟引流位 + 埋点 |
+| 吉象优选 | `JiXiang.plugin` | 无（纯规则） | 悬浮广告/广告列表/开屏接口 |
 
-- **淘宝完整版**：`Taobao.plugin`，首页金刚区默认保留，其他去广告照常。基于 xingjiu29/Taobao。
-  一键导入：https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/lt11422/Loon-Rules/main/Taobao.plugin
+---
 
-- **京东比价**：`JDPrice.plugin`，详情页历史价格，需先打开慢慢买获取 ck。基于 wf021325/qx。
-  一键导入：https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/lt11422/Loon-Rules/main/JDPrice.plugin
+## 二、各插件说明
 
-- **什么值得买**：`SMZDM.plugin`，去信息流广告/首页红包/好价促销/我的页推广/开屏悬浮/AI头像，兴趣金刚区保留前5个。由 QX-Rules 版转换。
-  一键导入：https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/lt11422/Loon-Rules/main/SMZDM.plugin
+### 拼多多
+`PDDPure.plugin`，去开屏/弹窗，精简首页/商品页/个人中心，底栏全部入口保留（只清大促换皮/动图/红点角标）。基于 Hey-sayiwanna/Surge-Modules 修改。
 
-- **彩云天气**：`CaiYun.plugin`，去会员引导卡/首页运营大图/AI语音/底栏「小助手」/「会员年终钜惠」横幅、图片页与地图页 AD 卡位、会员过期弹窗、消息中心广告、发现页轮播与官方活动与信息流、工具箱宫格、搜索推荐词。由 QX-Rules 版转换（不含会员段）。
-  一键导入：https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/lt11422/Loon-Rules/main/CaiYun.plugin
+一键导入：https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/lt11422/Loon-Rules/main/PDDPure.plugin
 
-- **一淘**：`YiTao.plugin`，删首页推广块/红包块/底栏 AI 入口/我的页推广，搜索栏保留。基于抓包自写。
-  一键导入：https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/lt11422/Loon-Rules/main/YiTao.plugin
+### 京东
+`JDPure.plugin`，去开屏/弹窗，首页顶栏/金刚区/楼层全部保留，购物车/消息/逛页精简。基于 Hey-sayiwanna/Surge-Modules 修改。
 
-- **中国联通**：`Unicom.plugin`，去广告净化 + 每日多账号自动签到，App 内「我的 → 我的订单旁 → 净化设置」改开关。由 Surge 模块转换。
-  一键导入：https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/lt11422/Loon-Rules/main/Unicom.plugin
+一键导入：https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/lt11422/Loon-Rules/main/JDPure.plugin
 
-- **12306**：`12306.plugin`，去开屏广告 + 埋点上报拦截。首页推广模块在加密接口里，删不掉。
-  一键导入：https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/lt11422/Loon-Rules/main/12306.plugin
+`JDPure-qx.plugin` 是与圈 X 版同源的移植版，脚本走 QX-Rules 仓的 `JDPure.homekeep.js`，二选一使用。
 
-- **酷安**：`Coolapk.plugin`，去开屏、首页信息流赞助卡/值得买/红包卡、详情/评论推广、发现页酷品入口。首次启用建议清缓存或重装酷安。
-  一键导入：https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/lt11422/Loon-Rules/main/Coolapk.plugin
+一键导入：https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/lt11422/Loon-Rules/main/JDPure-qx.plugin
 
-- **汽水音乐**：`QiShuiMusic.plugin`，去开屏（广告配置摘开屏位 + DSP 素材清空）与信息流视频广告，拦会员推广弹窗（upsell），清理我的页横幅/播放页会员引导/活动位/热搜榜；保留「看视频领时长」激励视频链路与免费听时长/音质数据。首次启用建议卸载重装。
-  一键导入：https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/lt11422/Loon-Rules/main/QiShuiMusic.plugin
+### 淘宝
+`Taobao.plugin`，首页金刚区默认保留，其他去广告照常。基于 xingjiu29/Taobao。
 
-## 更新日志
+一键导入：https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/lt11422/Loon-Rules/main/Taobao.plugin
+
+### 京东比价
+`JDPrice.plugin`，详情页历史价格，需先打开慢慢买获取 ck。基于 wf021325/qx。
+
+一键导入：https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/lt11422/Loon-Rules/main/JDPrice.plugin
+
+### 什么值得买
+`SMZDM.plugin`，去信息流广告/首页红包/好价促销/我的页推广/开屏悬浮/AI 头像，兴趣金刚区保留前 5 个。由 QX-Rules 版转换。
+
+一键导入：https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/lt11422/Loon-Rules/main/SMZDM.plugin
+
+### 彩云天气
+`CaiYun.plugin`，去会员引导卡/首页运营大图/AI 语音/底栏「小助手」/「会员年终钜惠」横幅、图片页与地图页 AD 卡位、会员过期弹窗、消息中心广告、发现页轮播与官方活动与信息流、工具箱宫格、搜索推荐词。由 QX-Rules 版转换（不含会员段）。
+
+一键导入：https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/lt11422/Loon-Rules/main/CaiYun.plugin
+
+### 一淘
+`YiTao.plugin`，删首页推广块/红包块/底栏 AI 入口/我的页推广，搜索栏保留。基于抓包自写。
+
+一键导入：https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/lt11422/Loon-Rules/main/YiTao.plugin
+
+### 中国联通
+`Unicom.plugin`，去广告净化 + 每日多账号自动签到，App 内「我的 → 我的订单旁 → 净化设置」改开关。由 Surge 模块转换。
+
+一键导入：https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/lt11422/Loon-Rules/main/Unicom.plugin
+
+### 12306
+`12306.plugin`，去开屏广告 + 埋点上报拦截。首页推广模块在加密接口里，删不掉。
+
+一键导入：https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/lt11422/Loon-Rules/main/12306.plugin
+
+### 酷安
+`Coolapk.plugin`，去开屏、首页信息流赞助卡/值得买/红包卡、详情/评论推广、发现页酷品入口。首次启用建议清缓存或重装酷安。
+
+一键导入：https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/lt11422/Loon-Rules/main/Coolapk.plugin
+
+### 汽水音乐
+`QiShuiMusic.plugin`，去开屏（广告配置摘开屏位 + DSP 素材清空）与信息流视频广告，拦会员推广弹窗（upsell），清理我的页横幅/播放页会员引导/活动位/热搜榜；保留「看视频领时长」激励视频链路与免费听时长/音质数据。首次启用建议卸载重装。
+
+一键导入：https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/lt11422/Loon-Rules/main/QiShuiMusic.plugin
+
+### 京喜 / 吉象优选
+- `JingXi.plugin`：拦京喜/京粉联盟广告与引流位、京东埋点上报。
+- `JiXiang.plugin`：拦悬浮广告/广告列表/开屏广告接口；首页轮播推广与商品流同在加密配置接口，整拦会误删商品流（已实测），不动。
+
+---
+
+## 三、注意事项
+
+1. 更新插件后要重载 Loon 配置，再杀进程冷启动一次；只点资源更新不会重载 `[Mitm]` 主机表。
+2. 证书：MitM 总开关打开、hostname 列表包含对应域名、证书已安装且已信任。
+3. `raw.githubusercontent.com` 抽风时，把 `raw.githubusercontent.com/` 换成 `cdn.jsdelivr.net/gh/`，`/main/` 换成 `@main/`。
+4. 本仓不放整份 Loon 配置文件：里面有 MitM 证书私钥和带 token 的订阅链接，公开仓库不合适。
+
+---
+
+## 四、更新日志
 
 ### 2027-01-02
 - 汽水音乐去广告 v2.0（与圈 X 版同步，QiShuiMusic/qishui.js 共用同一份）：
@@ -46,6 +110,7 @@
   - commerce_info 改为只清「会员3元开通」文案和退订挽留弹窗，不整包拦，保住免费听时长/音质/金币入口。
   - feed 广告 slot 过滤扩到全部 feed 接口；media_ads 与 upsell 改 reject-dict。
   - 穿山甲激励域名（pangolin-sdk-toutiao*.com、ad.zijieapi.com）强制 DIRECT，通用去广告规则 reject 它们时领时长会失败。
+- 清理 `QiShuiMusic.plugin` 尾部说明清单注释；README 结构对齐 QX-Rules（总表 + 分插件说明 + 注意事项 + 更新日志）。
 
 ### 2027-01-01
 - 新增汽水音乐去广告插件（QiShuiMusic.plugin + QiShuiMusic/qishui.js，抓包依据）；首次启用建议卸载重装。（v1.0 已被 2027-01-02 v2.0 取代）
